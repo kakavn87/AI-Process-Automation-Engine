@@ -1,4 +1,59 @@
-# AI Process Optimierung
+# AI Process Automation Engine
+
+> **Senior Fullstack + AI Engineering portfolio project** — turning real-world business processes into structured, reviewable and automatable workflows.
+
+[![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Angular](https://img.shields.io/badge/Angular-19-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![RAG](https://img.shields.io/badge/RAG-Qdrant-FF4F64)](https://qdrant.tech/)
+[![LLM Gateway](https://img.shields.io/badge/LLM-LiteLLM-111827)](https://www.litellm.ai/)
+
+## What it does
+
+**Describe a business process → analyze it with AI → identify automation opportunities → clarify missing information → generate a proposed workflow → require human approval → simulate execution.**
+
+The project is intentionally built around **human-in-the-loop automation**, rather than blindly executing AI-generated actions.
+
+### Architecture
+
+```text
+Angular 19
+    │
+    ▼
+FastAPI ──► Process Analysis Engine
+    │              │
+    │              ├── LLM / LiteLLM
+    │              ├── RAG / Qdrant
+    │              └── Deterministic Python fallback
+    │
+    ▼
+PostgreSQL / SQLAlchemy / Alembic
+    │
+    ▼
+Workflow + Approval + Execution Audit
+```
+
+### Highlights
+
+- 🧠 **AI process analysis** with structured Pydantic outputs
+- 📄 **Document & diagram intake** for PDF, Office files, spreadsheets and images
+- 🔎 **Session-scoped RAG** with Qdrant
+- 🤖 **LiteLLM / OpenAI-compatible gateway** integration
+- 🧩 **Angular Signals** for frontend state
+- 🛡️ **Human approval gates** before execution
+- 📊 **AI usage and token monitoring**
+- 🔌 **Connector architecture** for future business integrations
+- 🐍 **Python data-processing engine** for CSV/XLSX profiling
+- 🧪 **Deterministic fallback** so the demo can run without an LLM API
+- 🚀 **Render deployment** with preview-environment safeguards
+
+## Why I built it
+
+This project demonstrates how I approach AI-enabled software engineering beyond a simple chatbot:
+
+**product thinking + backend architecture + frontend engineering + data processing + RAG + LLM integration + security boundaries + deployment.**
+
+---
 
 AI Process Optimierung is a portfolio MVP that turns natural-language business process descriptions into structured workflow proposals, supports optional workspace authentication and tenant-scoped records, enforces a human approval gate, and records simulated execution events.
 
