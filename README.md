@@ -1,6 +1,6 @@
 # AI Process Automation Engine
 
-> **Senior Fullstack + AI Engineering portfolio project** — turning real-world business processes into structured, reviewable and automatable workflows.
+> **Senior-Fullstack- und AI-Engineering-Portfolio-Projekt** – reale Geschäftsprozesse in strukturierte, überprüfbare und automatisierbare Workflows überführen.
 
 [![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Angular](https://img.shields.io/badge/Angular-19-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
@@ -8,13 +8,13 @@
 [![RAG](https://img.shields.io/badge/RAG-Qdrant-FF4F64)](https://qdrant.tech/)
 [![LLM Gateway](https://img.shields.io/badge/LLM-LiteLLM-111827)](https://www.litellm.ai/)
 
-## What it does
+## Was macht das Projekt?
 
-**Describe a business process → analyze it with AI → identify automation opportunities → clarify missing information → generate a proposed workflow → require human approval → simulate execution.**
+**Geschäftsprozess beschreiben → mit KI analysieren → Automatisierungspotenziale erkennen → fehlende Informationen klären → vorgeschlagenen Workflow erzeugen → menschliche Freigabe einholen → Ausführung simulieren.**
 
-The project is intentionally built around **human-in-the-loop automation**, rather than blindly executing AI-generated actions.
+Das Projekt basiert bewusst auf **Human-in-the-Loop-Automatisierung**, anstatt von der KI erzeugte Aktionen blind auszuführen.
 
-### Architecture
+### Architektur
 
 ```text
 Angular 19
@@ -24,205 +24,206 @@ FastAPI ──► Process Analysis Engine
     │              │
     │              ├── LLM / LiteLLM
     │              ├── RAG / Qdrant
-    │              └── Deterministic Python fallback
+    │              └── Deterministischer Python-Fallback
     │
     ▼
 PostgreSQL / SQLAlchemy / Alembic
     │
     ▼
-Workflow + Approval + Execution Audit
+Workflow + Freigabe + Ausführungsprotokoll
 ```
 
 ### Highlights
 
-- 🧠 **AI process analysis** with structured Pydantic outputs
-- 📄 **Document & diagram intake** for PDF, Office files, spreadsheets and images
-- 🔎 **Session-scoped RAG** with Qdrant
-- 🤖 **LiteLLM / OpenAI-compatible gateway** integration
-- 🧩 **Angular Signals** for frontend state
-- 🛡️ **Human approval gates** before execution
-- 📊 **AI usage and token monitoring**
-- 🔌 **Connector architecture** for future business integrations
-- 🐍 **Python data-processing engine** for CSV/XLSX profiling
-- 🧪 **Deterministic fallback** so the demo can run without an LLM API
-- 🚀 **Render deployment** with preview-environment safeguards
+- 🧠 **KI-gestützte Prozessanalyse** mit strukturierten Pydantic-Ausgaben
+- 📄 **Dokumenten- und Diagrammimport** für PDF-, Office-, Tabellen- und Bilddateien
+- 🔎 **Session-basiertes RAG** mit Qdrant
+- 🤖 **LiteLLM / OpenAI-kompatibles Gateway**
+- 🧩 **Angular Signals** für den Frontend-State
+- 🛡️ **Menschliche Freigabestufen** vor der Ausführung
+- 📊 **Monitoring von KI-Nutzung und Tokens**
+- 🔌 **Connector-Architektur** für zukünftige Business-Integrationen
+- 🐍 **Python-Datenverarbeitungs-Engine** für CSV/XLSX-Analysen
+- 🧪 **Deterministischer Fallback**, damit die Demo auch ohne LLM-API ausgeführt werden kann
+- 🚀 **Render-Deployment** mit Schutzmechanismen für Preview-Umgebungen
 
-## Why I built it
+## Warum wurde das Projekt entwickelt?
 
-This project demonstrates how I approach AI-enabled software engineering beyond a simple chatbot:
+Das Projekt zeigt, wie ich AI-gestützte Softwareentwicklung über einen einfachen Chatbot hinaus angehe:
 
-**product thinking + backend architecture + frontend engineering + data processing + RAG + LLM integration + security boundaries + deployment.**
+**Product Thinking + Backend-Architektur + Frontend-Entwicklung + Datenverarbeitung + RAG + LLM-Integration + Security Boundaries + Deployment.**
 
 ---
 
-AI Process Optimierung is a portfolio MVP that turns natural-language business process descriptions into structured workflow proposals, supports optional workspace authentication and tenant-scoped records, enforces a human approval gate, and records simulated execution events.
+AI Process Optimierung ist ein Portfolio-MVP, das natürlichsprachliche Beschreibungen von Geschäftsprozessen in strukturierte Workflow-Vorschläge überführt. Es unterstützt optional Workspace-Authentifizierung und mandantenbezogene Datensätze, erzwingt eine menschliche Freigabe und protokolliert simulierte Ausführungsereignisse.
 
-## What this demonstrates
+## Was dieses Projekt demonstriert
 
-- **Python / FastAPI** backend organized by API routes, application services, a process-analysis engine, connector boundaries, schemas, and SQLAlchemy persistence models.
-- **Angular 19** standalone frontend using Angular Signals for process and execution state.
-- **OpenAI Responses API or an OpenAI-compatible gateway** (including LiteLLM Proxy) with Pydantic Structured Outputs for LLM-based process understanding and workflow proposal generation.
-- **Document intake** for PDF, DOCX, PPTX, XLSX, CSV, TXT, Markdown and common images. Text is extracted in memory; TIFF images, diagrams and scanned PDF pages can be passed to a vision-capable model.
-- **Optional AI platform companion** using LiteLLM Proxy and OpenWebUI through a local Docker Compose profile.
-- **Rules-based fallback** so the demo remains available when an OpenAI API key is not configured or the API is temporarily unavailable.
-- **Human-in-the-loop approval lifecycle**: create an execution request, inspect workflow steps, approve or reject, and retain a decision note.
-- **Server-side safety validation** that requires a human approval step before outbound email, Teams, or notification steps.
-- **Simulation-only execution**: approved steps create an event log; no real email, Teams message, or external business action is sent.
-- **Python tabular-data engine** for in-memory CSV/XLSX profiling, missing-value detection, numeric summaries, duplicate removal, and cleaned previews without LLM API usage.
-- **Connector boundaries** for Outlook, document parsing, spreadsheets, and Teams. These are planned integrations, not live connections.
+- **Python / FastAPI**-Backend, strukturiert nach API-Routen, Application Services, Process-Analysis-Engine, Connector-Grenzen, Schemas und SQLAlchemy-Persistenzmodellen.
+- **Angular 19** als eigenständiges Frontend mit Angular Signals für Prozess- und Ausführungszustände.
+- **OpenAI Responses API oder OpenAI-kompatibles Gateway** (einschließlich LiteLLM Proxy) mit Pydantic Structured Outputs für KI-basierte Prozesserkennung und Workflow-Generierung.
+- **Dokumentenimport** für PDF, DOCX, PPTX, XLSX, CSV, TXT, Markdown und gängige Bildformate. Text wird im Arbeitsspeicher extrahiert; TIFF-Bilder, Diagramme und gescannte PDF-Seiten können an ein vision-fähiges Modell übergeben werden.
+- **Optionale AI-Plattform** mit LiteLLM Proxy und OpenWebUI über ein lokales Docker-Compose-Profil.
+- **Regelbasierter Fallback**, sodass die Demo auch ohne konfigurierte OpenAI-API oder bei vorübergehender Nichterreichbarkeit der API verfügbar bleibt.
+- **Human-in-the-Loop-Freigabeprozess**: Ausführungsanfrage erstellen, Workflow-Schritte prüfen, genehmigen oder ablehnen und eine Entscheidungsnotiz speichern.
+- **Serverseitige Sicherheitsvalidierung**, die vor E-Mail-, Teams- oder Benachrichtigungsschritten eine menschliche Freigabe verlangt.
+- **Nur simulierte Ausführung**: Freigegebene Schritte erzeugen ein Ereignisprotokoll; es werden keine echten E-Mails, Teams-Nachrichten oder externen Geschäftsaktionen ausgelöst.
+- **Python-Engine für tabellarische Daten** zur CSV/XLSX-Analyse im Arbeitsspeicher, Erkennung fehlender Werte, numerischen Zusammenfassungen, Duplikatbereinigung und Erstellung bereinigter Vorschauen ohne LLM-API.
+- **Connector-Grenzen** für Outlook, Dokumentenverarbeitung, Tabellen und Teams. Diese Integrationen sind geplant, aber noch nicht als echte Live-Verbindungen implementiert.
 
-> This is a portfolio MVP, not yet a production-ready multi-tenant automation platform. Authentication/authorization, tenant isolation, production database provisioning and live connector implementations must be completed before real customer business processes are used.
+> Dies ist ein Portfolio-MVP und noch keine produktionsreife mandantenfähige Automatisierungsplattform. Authentifizierung/Autorisierung, Mandantenisolierung, produktive Datenbankbereitstellung und echte Connector-Implementierungen müssen abgeschlossen sein, bevor reale Kundenprozesse verarbeitet werden.
 
-## LLM configuration
+## LLM-Konfiguration
 
-The backend uses the OpenAI **Responses API** and schema-constrained Pydantic output. The shared default model is `gpt-6-luna`; it can be changed with `OPENAI_MODEL`. Optional `OPENAI_ANALYSIS_MODEL` and `OPENAI_OPTIMIZATION_MODEL` let you select a faster model for the initial analysis and a stronger model for the redesign after clarification. Leave either variable blank to reuse `OPENAI_MODEL`. Use only aliases that are available from the configured provider or LiteLLM gateway. Set optional `OPENAI_BASE_URL` to an OpenAI-compatible gateway such as LiteLLM Proxy. When a gateway is used, `OPENAI_API_KEY` must be a least-privilege virtual key issued by that gateway. The provider API key must never be sent to the browser.
+Das Backend verwendet die OpenAI **Responses API** und schema-konforme Pydantic-Ausgaben. Das gemeinsame Standardmodell ist `gpt-6-luna`; es kann über `OPENAI_MODEL` geändert werden. Mit `OPENAI_ANALYSIS_MODEL` und `OPENAI_OPTIMIZATION_MODEL` können optional ein schnelleres Modell für die erste Analyse und ein leistungsfähigeres Modell für die Optimierung nach der Klärung ausgewählt werden. Bleibt eine der Variablen leer, wird erneut `OPENAI_MODEL` verwendet. Es dürfen nur Aliase verwendet werden, die beim konfigurierten Provider oder LiteLLM-Gateway verfügbar sind. Über `OPENAI_BASE_URL` kann optional ein OpenAI-kompatibles Gateway wie LiteLLM Proxy verwendet werden. Bei Verwendung eines Gateways muss `OPENAI_API_KEY` ein Least-Privilege-Virtual-Key sein, der vom Gateway bereitgestellt wurde. Der eigentliche Provider-API-Key darf niemals an den Browser übertragen werden.
 
-The deterministic analyzer continues to provide the baseline automation score and canonical signals. When the key is configured, the LLM generates the process summary, current process, automation opportunities, integrations, risks, assumptions, questions, and proposed workflow.
+Der deterministische Analyzer liefert weiterhin den grundlegenden Automatisierungs-Score und die kanonischen Signale. Wenn ein API-Key konfiguriert ist, erzeugt das LLM die Prozesszusammenfassung, den aktuellen Prozess, Automatisierungspotenziale, Integrationen, Risiken, Annahmen, Fragen und den vorgeschlagenen Workflow.
 
-Set `OPENAI_API_KEY` in the backend environment. Do not commit the key to Git or place it in the Angular frontend.
+Setze `OPENAI_API_KEY` in der Backend-Umgebung. Der Key darf niemals in Git committed oder im Angular-Frontend hinterlegt werden.
 
-### Local setup
+### Lokale Einrichtung
 
-Copy `backend/.env.example` to `backend/.env`, then add your API key:
+Kopiere `backend/.env.example` nach `backend/.env` und füge deinen API-Key hinzu:
 
 ```env
 OPENAI_API_KEY=your-api-key
 OPENAI_MODEL=gpt-6-luna
-# Optional: use a faster/cheaper model for the first analysis.
+# Optional: schnelleres/günstigeres Modell für die erste Analyse.
 OPENAI_ANALYSIS_MODEL=
-# Optional: reserve a stronger model for the optimization after clarification.
+# Optional: leistungsfähigeres Modell für die Optimierung nach der Klärung.
 OPENAI_OPTIMIZATION_MODEL=
 ```
 
-When `OPENAI_API_KEY` is empty, the API returns `llmUsed: false` and uses deterministic rules. A successful model call returns `llmUsed: true`. If the model request fails, the backend logs the exception and falls back to deterministic analysis.
+Wenn `OPENAI_API_KEY` leer ist, liefert die API `llmUsed: false` und verwendet deterministische Regeln. Bei einem erfolgreichen Modellaufruf wird `llmUsed: true` zurückgegeben. Schlägt die Modellanfrage fehl, protokolliert das Backend den Fehler und fällt auf die deterministische Analyse zurück.
 
-### Render setup
+### Render-Konfiguration
 
-In the Render Dashboard, open the backend service's **Environment** page and add:
+Öffne im Render Dashboard die Seite **Environment** des Backend-Services und füge hinzu:
 
-- `OPENAI_API_KEY`: your provider API key, or a least-privilege LiteLLM virtual key (secret)
-- `OPENAI_MODEL`: the shared default model alias
-- `OPENAI_ANALYSIS_MODEL`: optional fast model alias for Step 1
-- `OPENAI_OPTIMIZATION_MODEL`: optional model alias for Step 3; can be stronger than the analysis model
-- `OPENAI_BASE_URL`: optional private OpenAI-compatible gateway URL, e.g. LiteLLM's `https://gateway.example/v1`
-- `OPENWEBUI_URL`: optional URL of a separately deployed OpenWebUI portal
+- `OPENAI_API_KEY`: Provider-API-Key oder Least-Privilege-LiteLLM-Virtual-Key (Secret)
+- `OPENAI_MODEL`: gemeinsamer Standard-Modellalias
+- `OPENAI_ANALYSIS_MODEL`: optionaler schneller Modellalias für Schritt 1
+- `OPENAI_OPTIMIZATION_MODEL`: optionaler Modellalias für Schritt 3; kann leistungsfähiger als das Analysemodell sein
+- `OPENAI_BASE_URL`: optionales privates OpenAI-kompatibles Gateway, z. B. LiteLLM mit `https://gateway.example/v1`
+- `OPENWEBUI_URL`: optionale URL eines separat bereitgestellten OpenWebUI-Portals
 
-Save the environment changes to trigger a redeploy. The frontend never receives the API key.
+Speichere die Environment-Änderungen, um ein neues Deployment auszulösen. Der Frontend-Code erhält den API-Key niemals.
 
-## Workspace authentication and tenant isolation
+## Workspace-Authentifizierung und Mandantenisolierung
 
-Workspace authentication is optional and remains **disabled by default** so the public portfolio demo continues to work without a login screen. To enable it on a Backend deployment, configure these secret environment variables:
+Die Workspace-Authentifizierung ist optional und **standardmäßig deaktiviert**, damit die öffentliche Portfolio-Demo weiterhin ohne Login funktioniert. Um sie in einem Backend-Deployment zu aktivieren, müssen folgende geheimen Environment-Variablen konfiguriert werden:
 
 - `AUTH_ENABLED=true`
-- `JWT_SECRET_KEY`: a cryptographically random secret of at least 32 characters.
-- `BOOTSTRAP_ADMIN_EMAIL`: the first workspace owner's email address.
-- `BOOTSTRAP_ADMIN_PASSWORD`: the first owner's password (at least 12 characters).
-- `BOOTSTRAP_TENANT_NAME`: optional display name for the initial workspace.
+- `JWT_SECRET_KEY`: kryptografisch zufälliges Secret mit mindestens 32 Zeichen.
+- `BOOTSTRAP_ADMIN_EMAIL`: E-Mail-Adresse des ersten Workspace-Besitzers.
+- `BOOTSTRAP_ADMIN_PASSWORD`: Passwort des ersten Besitzers (mindestens 12 Zeichen).
+- `BOOTSTRAP_TENANT_NAME`: optionaler Anzeigename für den initialen Workspace.
 
-The first authenticated startup creates the initial workspace and owner membership if they do not already exist. The backend refuses to start in authentication mode if the JWT secret is too short or the initial workspace has no active owner. Keep all of these values in the Backend service's secret environment settings; they are never sent to Angular. Pull-request previews forcibly disable authentication and clear inherited Production JWT/bootstrap secrets.
+Beim ersten authentifizierten Start wird der initiale Workspace mit Besitzer-Mitgliedschaft angelegt, sofern er noch nicht existiert. Das Backend verweigert den Start im Authentifizierungsmodus, wenn das JWT-Secret zu kurz ist oder der initiale Workspace keinen aktiven Besitzer hat. Alle diese Werte müssen als geheime Environment-Variablen des Backend-Services gespeichert werden und werden niemals an Angular übertragen. Pull-Request-Previews deaktivieren die Authentifizierung zwangsweise und entfernen geerbte Production-JWT-/Bootstrap-Secrets.
 
-### Sign-in and workspace membership
+### Anmeldung und Workspace-Mitgliedschaften
 
-- `GET /api/auth/config` — public bootstrap check; reports only whether authentication is required.
-- `POST /api/auth/login` — verifies email/password and issues a short-lived JWT bound to one workspace. If an account belongs to several workspaces, the response lists the available workspaces and the client submits the chosen `tenant_id`.
-- `GET /api/auth/me` — returns the signed-in user's workspace and role.
-- `POST /api/auth/invitations` — owner/admin only; creates a one-time invitation token with a three-day expiry.
-- `POST /api/auth/invitations/accept` — accepts an invitation and creates or activates the workspace membership.
+- `GET /api/auth/config` – öffentlicher Bootstrap-Check; liefert nur zurück, ob eine Authentifizierung erforderlich ist.
+- `POST /api/auth/login` – prüft E-Mail/Passwort und stellt ein kurzlebiges JWT aus, das an einen Workspace gebunden ist. Gehört ein Konto zu mehreren Workspaces, listet die Antwort die verfügbaren Workspaces auf und der Client übermittelt die ausgewählte `tenant_id`.
+- `GET /api/auth/me` – liefert den angemeldeten Benutzer mit Workspace und Rolle.
+- `POST /api/auth/invitations` – nur für Owner/Admin; erstellt ein einmal verwendbares Einladungstoken mit einer Gültigkeit von drei Tagen.
+- `POST /api/auth/invitations/accept` – akzeptiert eine Einladung und erstellt bzw. aktiviert die Workspace-Mitgliedschaft.
 
-Invitation tokens are returned once to the workspace administrator. The MVP does not send invitation emails; share the token through an approved secure channel. Passwords are stored as Argon2 hashes. Access tokens expire after 60 minutes by default; the user signs in again after expiry.
+Einladungstokens werden nur einmal an den Workspace-Administrator zurückgegeben. Das MVP versendet keine Einladungs-E-Mails; das Token sollte über einen freigegebenen sicheren Kanal geteilt werden. Passwörter werden als Argon2-Hashes gespeichert. Access-Tokens laufen standardmäßig nach 60 Minuten ab; danach muss sich der Benutzer erneut anmelden.
 
-### Roles and data boundaries
+### Rollen und Datengrenzen
 
-- `owner` / `admin`: manage workspace invitations and can authorize live dispatch when that capability is supported.
-- `approver`: can approve or reject execution requests.
-- `member`: can create and review their workspace's workflows but cannot approve or reject them.
+- `owner` / `admin`: verwalten Workspace-Einladungen und können Live-Dispatch autorisieren, sofern diese Funktion unterstützt wird.
+- `approver`: kann Ausführungsanfragen genehmigen oder ablehnen.
+- `member`: kann Workflows des eigenen Workspaces erstellen und prüfen, sie aber nicht genehmigen oder ablehnen.
 
-Workflow sessions, approval executions and AI-usage events carry a `tenant_id`. Session lookup, answers, deletion, knowledge search, execution reads/decisions and usage analytics are filtered against the active workspace. Existing demo rows are assigned to the default demo tenant by Alembic migration `0002_tenant_identity`.
+Workflow-Sessions, Freigabeausführungen und KI-Nutzungsereignisse enthalten eine `tenant_id`. Session-Abfragen, Antworten, Löschung, Knowledge Search, Ausführungsabfragen/-entscheidungen und Nutzungsanalysen werden gegen den aktiven Workspace gefiltert. Vorhandene Demo-Datensätze werden durch die Alembic-Migration `0002_tenant_identity` dem Standard-Demo-Tenant zugeordnet.
 
-In authentication mode, the global webhook is intentionally disabled because it is not yet configured per workspace. RAG continues to use server-generated session IDs as vector filters; every RAG API request first checks that the session belongs to the signed-in tenant.
+Im Authentifizierungsmodus ist der globale Webhook bewusst deaktiviert, weil er noch nicht pro Workspace konfiguriert werden kann. RAG verwendet weiterhin serverseitig erzeugte Session-IDs als Vektorfilter; jede RAG-API-Anfrage prüft zunächst, ob die Session zum angemeldeten Tenant gehört.
 
-### Remaining production hardening
+### Noch notwendige Maßnahmen für den Produktivbetrieb
 
-This foundation does not yet include tenant self-service creation, password reset, MFA, email verification/delivery, login rate limiting, refresh-token rotation/revocation or per-workspace OAuth/API credential vaults. Do not enable customer authentication until the Backend deployment has the migration and auth code and the owner secrets above have been configured. Authentication is off by default and can be enabled later without changing the public demo.
+Diese Grundlage enthält noch keine Self-Service-Erstellung von Tenants, Passwort-Reset, MFA, E-Mail-Verifizierung/-Versand, Login-Rate-Limiting, Rotation/Widerruf von Refresh-Tokens oder einen OAuth-/API-Credential-Vault pro Workspace. Die Kundenauthentifizierung darf erst aktiviert werden, wenn die Migration und der Auth-Code im Backend-Deployment vorhanden und die oben genannten Owner-Secrets konfiguriert sind. Die Authentifizierung ist standardmäßig deaktiviert und kann später aktiviert werden, ohne die öffentliche Demo zu verändern.
 
 ## API
 
-- `POST /api/processes/analyze` — analyze a text business-process description.
-- `POST /api/processes/analyze-with-documents` — analyze a description plus up to 8 PDF, DOCX, PPTX, XLSX, CSV, TXT, Markdown, PNG, JPG, WEBP, TIFF, Draw.io, BPMN, SVG and XML files (10 MB per file, 25 MB combined).
-- `GET /api/integrations/readiness` — return non-secret readiness for the AI gateway, optional OpenWebUI portal and business connector catalog.
-- `POST /api/data-processing/upload` — upload a CSV or XLSX file (max 10 MB) for in-memory data profiling and a cleaned preview.
-- `POST /api/executions/` — create an execution record and pause at human approval.
-- `GET /api/executions/` — list execution records.
-- `GET /api/executions/{id}` — retrieve one execution record.
-- `POST /api/executions/{id}/approve` — record approval and an optional note; run the workflow in simulation mode.
-- `POST /api/executions/{id}/reject` — reject the request and record an optional note.
-- `GET /api/executions/live-readiness` — check whether the administrator-configured webhook is ready.
-- `POST /api/executions/{id}/live` — dispatch the approved workflow to that webhook after separate explicit confirmation.
+- `POST /api/processes/analyze` – analysiert eine textuelle Beschreibung eines Geschäftsprozesses.
+- `POST /api/processes/analyze-with-documents` – analysiert eine Beschreibung zusammen mit bis zu 8 PDF-, DOCX-, PPTX-, XLSX-, CSV-, TXT-, Markdown-, PNG-, JPG-, WEBP-, TIFF-, Draw.io-, BPMN-, SVG- und XML-Dateien (10 MB pro Datei, insgesamt 25 MB).
+- `GET /api/integrations/readiness` – liefert den nicht geheimen Bereitschaftsstatus des AI-Gateways, des optionalen OpenWebUI-Portals und des Business-Connector-Katalogs.
+- `POST /api/data-processing/upload` – lädt eine CSV- oder XLSX-Datei (max. 10 MB) zur Datenprofilierung und Erstellung einer bereinigten Vorschau im Arbeitsspeicher hoch.
+- `POST /api/executions/` – erstellt einen Ausführungsdatensatz und pausiert bis zur menschlichen Freigabe.
+- `GET /api/executions/` – listet Ausführungsdatensätze auf.
+- `GET /api/executions/{id}` – ruft einen einzelnen Ausführungsdatensatz ab.
+- `POST /api/executions/{id}/approve` – speichert die Genehmigung und eine optionale Notiz und führt den Workflow im Simulationsmodus aus.
+- `POST /api/executions/{id}/reject` – lehnt die Anfrage ab und speichert eine optionale Notiz.
+- `GET /api/executions/live-readiness` – prüft, ob der vom Administrator konfigurierte Webhook bereit ist.
+- `POST /api/executions/{id}/live` – übergibt den genehmigten Workflow nach einer separaten ausdrücklichen Bestätigung an diesen Webhook.
 
-Execution states:
+Ausführungsstatus:
 - `awaiting_approval`
-- `completed` (simulation only)
+- `completed` (nur Simulation)
 - `rejected`
 
-No real email or Teams message is sent after approval.
+Nach der Genehmigung werden keine echten E-Mails oder Teams-Nachrichten versendet.
 
-## Interactive workflow lifecycle
+## Interaktiver Workflow-Lebenszyklus
 
-`POST /api/processes/analyze` now persists the analysis as a workflow session and returns `processSessionId`, `workflowStatus`, and `openQuestions`. The Angular app opens the session page automatically.
+`POST /api/processes/analyze` speichert die Analyse als Workflow-Session und gibt `processSessionId`, `workflowStatus` und `openQuestions` zurück. Die Angular-Anwendung öffnet automatisch die Session-Seite.
 
-Session lifecycle:
-- `needs_input` — the user can answer the generated open questions. Partial answers are saved.
-- `processing` — the server validates answers and updates the workflow context with deterministic Python logic.
-- `ready_for_approval` — the updated workflow is ready for a human review.
-- `awaiting_approval` — an approval request exists and execution is paused.
-- `completed` / `rejected` / `failed` — terminal results.
+Lebenszyklus einer Session:
+- `needs_input` – der Benutzer kann die generierten offenen Fragen beantworten. Teilantworten werden gespeichert.
+- `processing` – der Server validiert die Antworten und aktualisiert den Workflow-Kontext mit deterministischer Python-Logik.
+- `ready_for_approval` – der aktualisierte Workflow ist bereit für die menschliche Prüfung.
+- `awaiting_approval` – eine Freigabeanfrage existiert und die Ausführung ist pausiert.
+- `completed` / `rejected` / `failed` – endgültige Zustände.
 
-Additional endpoints:
-- `GET /api/processes/sessions/{id}` — retrieve the persisted session, answers, questions, status, and audit events.
-- `POST /api/processes/sessions/{id}/knowledge/search` — search only the current process session's indexed document chunks (RAG must be enabled).
-- `DELETE /api/processes/sessions/{id}` — delete the session and its Qdrant vectors, when indexed.
-- `POST /api/processes/sessions/{id}/answers` — submit answers as `{"answers": {"q-id": "value"}}`. The server validates only known question IDs and allows partial submissions.
-- `POST /api/processes/sessions/{id}/execute` — create the approval request after preparation is complete.
-- `GET /api/monitoring/usage` — retrieve aggregate AI token usage and recent provider events.
+Zusätzliche Endpunkte:
+- `GET /api/processes/sessions/{id}` – ruft Session, Antworten, Fragen, Status und Audit-Ereignisse ab.
+- `POST /api/processes/sessions/{id}/knowledge/search` – durchsucht ausschließlich die indizierten Dokument-Chunks der aktuellen Process-Session (RAG muss aktiviert sein).
+- `DELETE /api/processes/sessions/{id}` – löscht die Session und, sofern vorhanden, deren Qdrant-Vektoren.
+- `POST /api/processes/sessions/{id}/answers` – übermittelt Antworten als `{"answers": {"q-id": "value"}}`. Der Server validiert nur bekannte Frage-IDs und erlaubt Teilübermittlungen.
+- `POST /api/processes/sessions/{id}/execute` – erstellt die Freigabeanfrage, nachdem die Vorbereitung abgeschlossen ist.
+- `GET /api/monitoring/usage` – liefert aggregierte KI-Token-Nutzung und aktuelle Provider-Ereignisse.
 
-When the required answers are complete, Python updates the process specification and proposed workflow context without making another LLM call. The user then explicitly creates an approval request. Approving it continues the existing simulation lifecycle; rejecting it records the decision and runs no steps.
+Wenn alle erforderlichen Antworten vollständig sind, aktualisiert Python die Prozessspezifikation und den vorgeschlagenen Workflow-Kontext, ohne einen weiteren LLM-Aufruf auszuführen. Danach erstellt der Benutzer ausdrücklich eine Freigabeanfrage. Eine Genehmigung setzt den bestehenden Simulationsablauf fort; eine Ablehnung protokolliert die Entscheidung und führt keine Schritte aus.
 
-## AI usage and estimated costs
+## KI-Nutzung und geschätzte Kosten
 
-Each OpenAI process-analysis attempt records provider, model, status, duration, and token usage when the provider returns usage metadata. Failed calls are marked as fallback events. If a provider response exists but structured-output parsing fails, its usage metadata is retained.
+Jeder OpenAI-Prozessanalyseversuch protokolliert Provider, Modell, Status, Dauer und Token-Nutzung, sofern der Provider entsprechende Nutzungsmetadaten liefert. Fehlgeschlagene Aufrufe werden als Fallback-Ereignisse markiert. Wenn eine Provider-Antwort vorhanden ist, aber die Verarbeitung der strukturierten Ausgabe fehlschlägt, bleiben die Nutzungsmetadaten erhalten.
 
-Estimated USD cost is calculated only when both of these backend environment variables are configured:
-- `OPENAI_INPUT_USD_PER_1M` — input-token price per million tokens.
-- `OPENAI_OUTPUT_USD_PER_1M` — output-token price per million tokens.
+Die geschätzten Kosten in USD werden nur berechnet, wenn beide folgenden Backend-Variablen konfiguriert sind:
+- `OPENAI_INPUT_USD_PER_1M` – Preis pro einer Million Input-Tokens.
+- `OPENAI_OUTPUT_USD_PER_1M` – Preis pro einer Million Output-Tokens.
 
-Both values default to unset. Until valid prices are configured, the monitoring endpoint shows token totals but leaves estimated cost unavailable. This avoids inventing a model price or presenting a token estimate as an invoice amount.
+Beide Werte sind standardmäßig nicht gesetzt. Solange keine gültigen Preise konfiguriert sind, zeigt der Monitoring-Endpunkt die Token-Summen, lässt die geschätzten Kosten jedoch offen. Dadurch werden keine Modellpreise erfunden und Token-Schätzungen nicht als Rechnungsbetrag dargestellt.
 
-## Safe Render pull request previews
+## Sichere Render-Preview für Pull Requests
 
-The Frontend and Backend services use Render's automatic pull request service previews. The Angular build generates `runtime-config.js` before each deploy:
+Frontend- und Backend-Services verwenden die automatischen Render-Service-Previews für Pull Requests. Der Angular-Build erzeugt vor jedem Deployment `runtime-config.js`:
 
-- Production builds use `API_BASE_URL` (or the configured Production backend URL).
-- PR builds detect Render's `IS_PULL_REQUEST` and `RENDER_EXTERNAL_HOSTNAME` values and derive the matching Backend Preview URL from the PR suffix.
-- If the matching Backend Preview URL cannot be identified, the Frontend fails closed and does not fall back to the Production API.
+- Production-Builds verwenden `API_BASE_URL` (oder die konfigurierte Production-Backend-URL).
+- PR-Builds erkennen die Render-Werte `IS_PULL_REQUEST` und `RENDER_EXTERNAL_HOSTNAME` und leiten daraus anhand des PR-Suffixes die passende Backend-Preview-URL ab.
+- Kann die passende Backend-Preview-URL nicht ermittelt werden, bricht das Frontend sicher ab und verwendet nicht ersatzweise die Production-API.
 
-The Backend also detects `IS_PULL_REQUEST`:
+Auch das Backend erkennt `IS_PULL_REQUEST`:
 
-- Preview CORS allows only the Frontend Preview for the same PR, not the Production frontend or arbitrary websites.
-- If Production currently uses SQLite, the Preview uses a different SQLite file on its own temporary service filesystem.
-- If Production is later moved to a remote database, the Preview refuses to start unless `PREVIEW_DATABASE_URL` is explicitly set to a separate test database.
-- PR previews ignore the Production `OPENAI_API_KEY`; set `PREVIEW_OPENAI_API_KEY` on a Preview instance to use a separate test key. Otherwise, deterministic fallback is used.
+- Die Preview-CORS-Konfiguration erlaubt ausschließlich die Frontend-Preview desselben PRs, nicht das Production-Frontend oder beliebige Websites.
+- Wenn Production derzeit SQLite verwendet, nutzt die Preview eine separate SQLite-Datei auf ihrem eigenen temporären Service-Dateisystem.
+- Wenn Production später auf eine externe Datenbank umgestellt wird, startet die Preview nur, wenn `PREVIEW_DATABASE_URL` explizit auf eine separate Testdatenbank gesetzt ist.
+- PR-Previews ignorieren den Production-`OPENAI_API_KEY`; für die Preview kann `PREVIEW_OPENAI_API_KEY` gesetzt werden. Andernfalls wird der deterministische Fallback verwendet.
 
-Render service previews initially copy their base service settings, including environment variables. Do not add a persistent disk or shared Production datastore to a Preview service. These previews are temporary and are deleted when their PR is merged or closed. This application still has no authentication; do not enter real customer or confidential business data in a public Preview.
+Render-Service-Previews übernehmen zunächst die Einstellungen ihres Basis-Services, einschließlich Environment-Variablen. Füge einer Preview keinen Persistent Disk oder einen gemeinsam genutzten Production-Datenspeicher hinzu. Diese Previews sind temporär und werden beim Mergen oder Schließen des PRs gelöscht. Die Anwendung verfügt weiterhin über keine standardmäßig aktivierte Authentifizierung; gib daher keine echten Kundendaten oder vertraulichen Geschäftsdaten in eine öffentliche Preview ein.
 
-## Step 1: document and diagram intake
+## Schritt 1: Dokumenten- und Diagrammimport
 
-The process builder accepts optional source files alongside a short description. Text is extracted from PDF, DOCX, PPTX, XLSX, CSV, TXT and Markdown files. PNG/JPG/WEBP/TIFF images, SVG, Draw.io and BPMN/XML diagram labels and edges, slide pictures, and PDF pages containing scanned or visual content are extracted or normalized and sent to a configured vision-capable model. Original uploaded files are processed in memory and are not persisted. When optional RAG is enabled, extracted text chunks and source metadata are stored in Qdrant under the generated process-session ID; this is session-scoped, not a reusable cross-workspace knowledge base. A scanned image-only submission requires a configured vision-capable model. The app displays source filenames and extraction warnings with the analysis.
+Der Process Builder akzeptiert optionale Quelldateien zusammen mit einer kurzen Beschreibung. Text wird aus PDF, DOCX, PPTX, XLSX, CSV, TXT und Markdown extrahiert. PNG/JPG/WEBP/TIFF-Bilder, SVG, Draw.io- und BPMN/XML-Diagramme, Bilder aus Präsentationsfolien sowie PDF-Seiten mit gescannten oder visuellen Inhalten werden extrahiert bzw. normalisiert und an ein konfiguriertes vision-fähiges Modell übergeben. Hochgeladene Originaldateien werden im Arbeitsspeicher verarbeitet und nicht dauerhaft gespeichert. Wenn optionales RAG aktiviert ist, werden extrahierte Text-Chunks und Quellmetadaten unter der generierten Process-Session-ID in Qdrant gespeichert; der Speicher ist an die Session gebunden und keine wiederverwendbare Knowledge Base über mehrere Workspaces hinweg. Eine ausschließlich aus gescannten Bildern bestehende Eingabe benötigt ein konfiguriertes vision-fähiges Modell. Die Anwendung zeigt Quelldateien und Extraktionswarnungen zusammen mit der Analyse an.
 
-The upload limit is 8 files, 10 MB per file and 25 MB combined. Office archives are checked for expanded-size limits. All supplied document content is treated as untrusted input by the analysis prompt.
+Das Upload-Limit beträgt 8 Dateien, 10 MB pro Datei und 25 MB insgesamt. Office-Archive werden auf Grenzen für die entpackte Größe geprüft. Alle bereitgestellten Dokumentinhalte werden im Analyse-Prompt als nicht vertrauenswürdige Eingaben behandelt.
 
-**RAG / vector-store note:** an optional Qdrant-backed, process-session-scoped RAG service is now implemented. It chunks extracted document text with source filename/page metadata, creates embeddings through the configured OpenAI-compatible gateway, filters retrieval by the server-generated process session ID, records embedding token usage, and supports deleting a session's vectors. RAG remains disabled by default. Do not enable it for a public multi-user deployment until authentication, tenant/workspace authorization, access checks on every session endpoint, retention policies and production-grade deletion controls are implemented. The current MVP does not yet provide customer identity or tenant isolation.
+**Hinweis zu RAG / Vector Store:** Ein optionaler, Qdrant-basierter und Process-Session-bezogener RAG-Service ist implementiert. Er zerlegt extrahierten Dokumenttext unter Berücksichtigung von Quelldatei-/Seitenmetadaten in Chunks, erstellt Embeddings über das konfigurierte OpenAI-kompatible Gateway, filtert die Suche über die serverseitig erzeugte Process-Session-ID, protokolliert Embedding-Token-Nutzung und unterstützt das Löschen der Vektoren einer Session. RAG ist standardmäßig deaktiviert. Für einen öffentlichen Multi-User-Betrieb darf es erst aktiviert werden, wenn Authentifizierung, Tenant-/Workspace-Autorisierung, Zugriffskontrollen für alle Session-Endpunkte, Aufbewahrungsregeln und produktionsreife Löschmechanismen implementiert sind. Das aktuelle MVP bietet noch keine vollständige Kundenidentität oder Tenant-Isolation.
 
-Local RAG configuration (after copying the backend environment file):
+Lokale RAG-Konfiguration (nach dem Kopieren der Backend-Environment-Datei):
+
 ```env
 RAG_ENABLED=true
 QDRANT_URL=http://localhost:6333
@@ -230,54 +231,55 @@ QDRANT_COLLECTION=flowpilot_process_knowledge
 RAG_EMBEDDING_MODEL=text-embedding-3-small
 RAG_VECTOR_SIZE=1536
 ```
-With the included LiteLLM profile, set `OPENAI_BASE_URL=http://localhost:4000/v1`, `AI_GATEWAY_PROVIDER=litellm`, `OPENAI_MODEL=process-analysis`, `OPENAI_VISION_MODEL=process-vision`, and `RAG_EMBEDDING_MODEL=process-embeddings`. Set `OPENAI_API_KEY` to a separate least-privilege LiteLLM virtual key. Do not use the LiteLLM master key in the application.
 
-## Optional local LiteLLM + OpenWebUI profile
+Mit dem enthaltenen LiteLLM-Profil setze `OPENAI_BASE_URL=http://localhost:4000/v1`, `AI_GATEWAY_PROVIDER=litellm`, `OPENAI_MODEL=process-analysis`, `OPENAI_VISION_MODEL=process-vision` und `RAG_EMBEDDING_MODEL=process-embeddings`. Setze `OPENAI_API_KEY` auf einen separaten Least-Privilege-LiteLLM-Virtual-Key. Verwende niemals den LiteLLM-Master-Key in der Anwendung.
 
-The backend can call LiteLLM Proxy through the same OpenAI-compatible Responses API client. OpenWebUI can use the same gateway for employee chat and assistant experiments. These are optional companion services and are not deployed automatically to the public Render demo.
+## Optionales lokales LiteLLM + OpenWebUI-Profil
 
-1. Copy `infrastructure/docker/.env.ai-platform.example` to `infrastructure/docker/.env.ai-platform` and set a provider API key plus a long random LiteLLM master key.
-   The example starts with local-only PostgreSQL, LiteLLM, Qdrant and Open WebUI ports. Change the example database password and all secrets before using anything beyond a local development machine.
-2. Start LiteLLM and the local key database:
+Das Backend kann über denselben OpenAI-kompatiblen Responses-API-Client den LiteLLM Proxy aufrufen. OpenWebUI kann dasselbe Gateway für Mitarbeiter-Chat und Assistentenexperimente verwenden. Diese Dienste sind optionale Begleitkomponenten und werden nicht automatisch mit der öffentlichen Render-Demo bereitgestellt.
+
+1. Kopiere `infrastructure/docker/.env.ai-platform.example` nach `infrastructure/docker/.env.ai-platform` und setze einen Provider-API-Key sowie einen langen zufälligen LiteLLM-Master-Key.
+   Das Beispiel startet PostgreSQL, LiteLLM, Qdrant und Open WebUI nur lokal. Ändere das Beispiel-Datenbankpasswort und alle Secrets, bevor du etwas außerhalb einer lokalen Entwicklungsumgebung verwendest.
+2. Starte LiteLLM und die lokale Key-Datenbank:
    `docker compose --env-file infrastructure/docker/.env.ai-platform -f infrastructure/docker/docker-compose.yml --profile ai-platform up -d litellm`
-   Generate a separate backend virtual key as well. Set the backend key in `backend/.env` as `OPENAI_API_KEY`; do not use the LiteLLM master key in either client. For RAG, start Qdrant with:
+   Erzeuge zusätzlich einen separaten Backend-Virtual-Key. Setze diesen Key als `OPENAI_API_KEY` in `backend/.env`; verwende den LiteLLM-Master-Key niemals in einem Client. Für RAG starte Qdrant mit:
    `docker compose --env-file infrastructure/docker/.env.ai-platform -f infrastructure/docker/docker-compose.yml --profile ai-platform up -d qdrant`
-   Then set `RAG_ENABLED=true`, `QDRANT_URL=http://localhost:6333`, `AI_GATEWAY_PROVIDER=litellm`, `OPENAI_BASE_URL=http://localhost:4000/v1`, `OPENAI_MODEL=process-analysis`, `OPENAI_VISION_MODEL=process-vision`, and `RAG_EMBEDDING_MODEL=process-embeddings` in `backend/.env`.
-3. Generate a least-privilege LiteLLM virtual key for OpenWebUI, then set it as `LITELLM_WEBUI_KEY` in the env file and start OpenWebUI:
+   Setze anschließend `RAG_ENABLED=true`, `QDRANT_URL=http://localhost:6333`, `AI_GATEWAY_PROVIDER=litellm`, `OPENAI_BASE_URL=http://localhost:4000/v1`, `OPENAI_MODEL=process-analysis`, `OPENAI_VISION_MODEL=process-vision` und `RAG_EMBEDDING_MODEL=process-embeddings` in `backend/.env`.
+3. Erzeuge einen Least-Privilege-LiteLLM-Virtual-Key für OpenWebUI, setze ihn als `LITELLM_WEBUI_KEY` in der Environment-Datei und starte OpenWebUI:
    `docker compose --env-file infrastructure/docker/.env.ai-platform -f infrastructure/docker/docker-compose.yml --profile ai-platform up -d open-webui`
-4. For a backend running on the host, set `OPENAI_BASE_URL=http://localhost:4000/v1`, `OPENAI_MODEL=process-analysis`, and `OPENAI_API_KEY` to a separate LiteLLM virtual key. Set `OPENWEBUI_URL=http://localhost:3000` to show the portal link in Step 6.
+4. Für ein auf dem Host laufendes Backend setze `OPENAI_BASE_URL=http://localhost:4000/v1`, `OPENAI_MODEL=process-analysis` und `OPENAI_API_KEY` auf einen separaten LiteLLM-Virtual-Key. Mit `OPENWEBUI_URL=http://localhost:3000` kann der Portal-Link in Schritt 6 angezeigt werden.
 
-The LiteLLM config exposes separate aliases: `process-analysis`, `process-vision` and `process-embeddings`. The local profile now includes PostgreSQL for LiteLLM virtual-key management/spend tracking and Qdrant for optional FlowPilot RAG. Qdrant, LiteLLM and Open WebUI ports are bound to localhost. Create separate least-privilege virtual keys for the FlowPilot backend and Open WebUI via LiteLLM's `/key/generate` endpoint; allow only the three model aliases each client needs. For the backend, set the environment variables described above. For Open WebUI, set `LITELLM_WEBUI_KEY` to its own scoped key. Open WebUI requires login. Do not expose the LiteLLM master key or an admin gateway port publicly. For production, deploy these services on private infrastructure with TLS, authentication, persistent storage, monitoring and least-privilege keys. A Render deployment needs separately provisioned services and secrets; this repository change does not create billable services or copy secrets to Render.
+Die LiteLLM-Konfiguration stellt die separaten Aliase `process-analysis`, `process-vision` und `process-embeddings` bereit. Das lokale Profil enthält PostgreSQL für LiteLLM-Virtual-Key-Verwaltung und Spend-Tracking sowie Qdrant für das optionale FlowPilot-RAG. Qdrant-, LiteLLM- und Open-WebUI-Ports sind nur an localhost gebunden. Erstelle über LiteLLMs `/key/generate` separate Least-Privilege-Virtual-Keys für das FlowPilot-Backend und OpenWebUI und erlaube jedem Client nur die drei benötigten Modellaliase. Für das Backend werden die oben beschriebenen Environment-Variablen gesetzt. Für OpenWebUI wird `LITELLM_WEBUI_KEY` auf den eigenen eingeschränkten Key gesetzt. OpenWebUI benötigt einen Login. Der LiteLLM-Master-Key und ein Admin-Gateway-Port dürfen niemals öffentlich exponiert werden. Für Production sollten diese Dienste auf privater Infrastruktur mit TLS, Authentifizierung, persistentem Speicher, Monitoring und Least-Privilege-Keys betrieben werden. Ein Render-Deployment benötigt separat bereitgestellte Services und Secrets; diese Repository-Änderung erstellt keine kostenpflichtigen Services und kopiert keine Secrets nach Render.
 
-## Step 6: integration center and opt-in live webhook dispatch
+## Schritt 6: Integrationszentrale und optionaler Live-Webhook-Dispatch
 
-Step 6 now surfaces the configured AI model gateway (direct provider or LiteLLM), an optional OpenWebUI portal link, the configured webhook handoff and a catalog of future business connectors. Microsoft 365, SAP/ERP and per-workspace Custom REST connectors are displayed as planned, not as working connections. Their OAuth flows and customer-managed credential storage are not implemented yet.
+Schritt 6 zeigt das konfigurierte KI-Modell-Gateway (direkter Provider oder LiteLLM), einen optionalen OpenWebUI-Portal-Link, die konfigurierte Webhook-Übergabe und einen Katalog zukünftiger Business-Connectoren. Microsoft 365, SAP/ERP und benutzerdefinierte REST-Connectoren pro Workspace werden als geplant angezeigt, nicht als funktionierende Live-Verbindungen. Die zugehörigen OAuth-Flows und die Speicherung kundeneigener Zugangsdaten sind noch nicht implementiert.
 
-The approved workflow still completes in simulation mode first. A separate Step 6 can hand off the approved workflow structure to one administrator-configured HTTPS webhook. This is an integration boundary, not a built-in CRM, ticketing, email, or Teams connector.
+Der genehmigte Workflow wird zunächst weiterhin im Simulationsmodus abgeschlossen. Ein separater Schritt 6 kann die Struktur des genehmigten Workflows an einen vom Administrator konfigurierten HTTPS-Webhook übergeben. Dies ist eine Integrationsgrenze und kein integriertes CRM-, Ticketing-, E-Mail- oder Teams-System.
 
-Live dispatch is disabled by default. To enable it on the Backend service, configure these environment variables:
+Live-Dispatch ist standardmäßig deaktiviert. Um ihn im Backend-Service zu aktivieren, konfiguriere:
 
 - `WEBHOOK_EXECUTION_ENABLED=true`
 - `WORKFLOW_WEBHOOK_URL=https://your-company.example/webhook`
-- `WORKFLOW_WEBHOOK_BEARER_TOKEN` (recommended for protected receivers)
-- `WORKFLOW_LIVE_EXECUTION_TOKEN` (required operator confirmation secret; entered in the UI at dispatch time)
+- `WORKFLOW_WEBHOOK_BEARER_TOKEN` (empfohlen für geschützte Empfänger)
+- `WORKFLOW_LIVE_EXECUTION_TOKEN` (erforderliches Operator-Bestätigungssecret; wird beim Dispatch in der UI eingegeben)
 - `WORKFLOW_WEBHOOK_TIMEOUT_SECONDS=10` (optional)
 
-The endpoint is server-side configuration only; browser users cannot supply or change the destination. HTTPS is required, URL-embedded credentials and local/internal hostnames or IP addresses are rejected, and redirects are not followed. The frontend requires the operator confirmation secret plus a separate confirmation checkbox before dispatch. The operator secret is checked server-side, is not sent to the receiving webhook, and is cleared from the UI after a successful dispatch. PR previews forcibly clear webhook configuration and can never send live requests.
+Der Endpunkt wird ausschließlich serverseitig konfiguriert; Browser-Benutzer können das Ziel weder setzen noch ändern. HTTPS ist erforderlich, Zugangsdaten in URLs sowie lokale/interne Hostnamen oder IP-Adressen werden abgelehnt und Redirects werden nicht verfolgt. Das Frontend verlangt vor dem Dispatch das Operator-Bestätigungssecret sowie eine separate Bestätigungs-Checkbox. Das Operator-Secret wird serverseitig geprüft, niemals an den Empfänger weitergegeben und nach erfolgreichem Dispatch aus der UI entfernt. PR-Previews löschen die Webhook-Konfiguration zwangsweise und können niemals Live-Anfragen senden.
 
-The webhook receives an event name, execution ID/name, workflow name/trigger, and step metadata (IDs, types, names, descriptions, connector name, and approval requirement). The original process description, clarification answers, AI credentials, and bearer token are not included. Configure the receiver to validate the bearer token, deduplicate by `execution.id`, and apply its own authorization and business rules.
+Der Webhook erhält einen Event-Namen, Execution-ID/-Namen, Workflow-Name/-Trigger und Metadaten der Schritte (IDs, Typen, Namen, Beschreibungen, Connectorname und Freigabeanforderung). Die ursprüngliche Prozessbeschreibung, Klärungsantworten, KI-Zugangsdaten und der Bearer-Token werden nicht übertragen. Der Empfänger sollte den Bearer-Token validieren, anhand von `execution.id` Duplikate erkennen und eigene Autorisierungs- und Geschäftsregeln anwenden.
 
-Each execution permits only one recorded live dispatch attempt. A timeout is marked `unknown`, because the receiving system may have processed the request even when no response arrived; the app blocks automatic retries to avoid duplicate side effects. A non-2xx response is recorded as failed and must be investigated in the receiver's logs. A 2xx response is recorded as confirmed receipt, not proof that every downstream business action completed.
+Für jede Ausführung ist nur ein protokollierter Live-Dispatch-Versuch erlaubt. Ein Timeout wird als `unknown` markiert, da das empfangende System die Anfrage trotz fehlender Antwort verarbeitet haben könnte; automatische Wiederholungen werden blockiert, um doppelte Seiteneffekte zu vermeiden. Eine Nicht-2xx-Antwort wird als fehlgeschlagen protokolliert und muss anhand der Logs des Empfängers untersucht werden. Eine 2xx-Antwort bestätigt den Empfang, ist aber kein Beweis dafür, dass jede nachgelagerte Geschäftsaktion abgeschlossen wurde.
 
-The live webhook endpoint is exposed as `GET /api/executions/live-readiness` and `POST /api/executions/{id}/live`. The POST body requires `{"confirm_live_execution": true, "confirmation_token": "…"}`; the confirmation token is validated against the backend environment secret and never forwarded to the receiver. The app remains a portfolio MVP. Authentication and tenant-scoped records are opt-in; enable them only after configuring the Backend signing key and bootstrap owner. Live webhook execution is disabled when authenticated workspace mode is enabled until per-workspace destinations and credentials are implemented. The receiving system still needs idempotency and its own authorization.
+Der Live-Webhook-Endpunkt ist als `GET /api/executions/live-readiness` und `POST /api/executions/{id}/live` verfügbar. Der POST-Body benötigt `{"confirm_live_execution": true, "confirmation_token": "…"}`; das Bestätigungstoken wird gegen das Backend-Environment-Secret geprüft und niemals an den Empfänger weitergeleitet. Die Anwendung bleibt ein Portfolio-MVP. Authentifizierung und mandantenbezogene Datensätze sind optional; sie sollten erst aktiviert werden, nachdem Signing-Key und Bootstrap-Owner des Backends konfiguriert wurden. Live-Webhook-Ausführung ist bei aktiviertem authentifiziertem Workspace-Modus deaktiviert, bis Ziele und Zugangsdaten pro Workspace implementiert sind. Das empfangende System benötigt weiterhin eigene Idempotenz- und Autorisierungsmechanismen.
 
-## Safety and production boundaries
+## Sicherheits- und Produktionsgrenzen
 
-The action dispatcher remains simulation-only. Approval records authorization for the demo workflow, but it does not send email, post to Teams, invoke HTTP endpoints, or modify an external business system. Live connectors must be implemented and separately configured before those actions can be enabled.
+Der Action Dispatcher bleibt im Simulationsmodus. Eine Freigabe autorisiert die Demo-Ausführung, sendet aber keine E-Mail, veröffentlicht keine Teams-Nachricht, ruft keine HTTP-Endpunkte auf und verändert kein externes Geschäftssystem. Live-Connectoren müssen implementiert und separat konfiguriert werden, bevor solche Aktionen aktiviert werden können.
 
-The session and usage endpoints now enforce tenant scoping when authentication is enabled. Production deployment still requires a managed durable database, backups, retention/deletion controls, password recovery, MFA, rate limiting, per-workspace integration credentials, and an independent security review before sensitive business data is exposed to multiple customers.
+Session- und Usage-Endpunkte erzwingen bei aktivierter Authentifizierung die Tenant-Abgrenzung. Für einen produktiven Betrieb sind weiterhin eine verwaltete persistente Datenbank, Backups, Aufbewahrungs-/Löschregeln, Passwort-Wiederherstellung, MFA, Rate-Limiting, Integrationszugangsdaten pro Workspace und ein unabhängiges Security Review erforderlich, bevor sensible Geschäftsdaten mehrerer Kunden verarbeitet werden.
 
-## Run locally
+## Lokal ausführen
 
 ### Backend
 
@@ -292,7 +294,7 @@ alembic upgrade head
 uvicorn app.main:app --reload --port 8000
 ```
 
-API documentation: http://localhost:8000/docs
+API-Dokumentation: http://localhost:8000/docs
 
 ### Frontend
 
@@ -302,7 +304,7 @@ npm install
 npm start
 ```
 
-Open http://localhost:4200.
+Öffne http://localhost:4200.
 
 ### Tests
 
@@ -313,34 +315,34 @@ pytest
 
 ## Deployment (Render)
 
-The root `render.yaml` defines the FastAPI backend and Angular static frontend. The frontend's production environment points to the deployed backend URL; the backend CORS allow-list includes the deployed frontend URL.
+Die Root-Datei `render.yaml` definiert das FastAPI-Backend und das statische Angular-Frontend. Die Production-Umgebung des Frontends verweist auf die bereitgestellte Backend-URL; die CORS-Allowlist des Backends enthält die URL des bereitgestellten Frontends.
 
-The current Render demo still uses SQLite on an ephemeral web-service filesystem; it is not durable production storage. The backend is now migration-managed with Alembic and accepts managed PostgreSQL URLs using psycopg v3. The Render start command runs `alembic upgrade head` before starting FastAPI.
+Die aktuelle Render-Demo verwendet weiterhin SQLite auf dem flüchtigen Dateisystem des Web-Services und ist daher kein persistenter Production-Speicher. Das Backend wird inzwischen über Alembic migrationsgesteuert und unterstützt verwaltete PostgreSQL-URLs über psycopg v3. Der Render-Startbefehl führt vor dem Start von FastAPI `alembic upgrade head` aus.
 
-To move the deployment to PostgreSQL:
-1. Provision a managed PostgreSQL database in the intended region and configure its private connection URL as the Backend service's secret `DATABASE_URL` (prefer the internal URL).
-2. Keep `PREVIEW_DATABASE_URL` empty until a separate preview database exists. A PR preview refuses to reuse the Production PostgreSQL URL.
-3. Deploy the backend. Alembic creates the schema before FastAPI starts.
-4. Existing SQLite rows are **not** copied automatically when changing `DATABASE_URL`. Export/import the records that must be retained and verify them before switching customer traffic.
+Um auf PostgreSQL umzusteigen:
+1. Stelle eine verwaltete PostgreSQL-Datenbank in der gewünschten Region bereit und konfiguriere deren private Connection-URL als Secret `DATABASE_URL` des Backend-Services (bevorzugt die interne URL).
+2. Lass `PREVIEW_DATABASE_URL` leer, bis eine separate Preview-Datenbank existiert. Eine PR-Preview verweigert die Verwendung der Production-PostgreSQL-URL.
+3. Deploye das Backend. Alembic erstellt das Schema, bevor FastAPI startet.
+4. Vorhandene SQLite-Daten werden beim Wechsel von `DATABASE_URL` **nicht automatisch** übertragen. Exportiere/importiere die benötigten Datensätze und prüfe sie, bevor Produktiv-Traffic umgestellt wird.
 
-For local PostgreSQL, the Compose file already provides a database on `127.0.0.1:5432`. Start it with `docker compose -f infrastructure/docker/docker-compose.yml up -d postgres`, then set a private local `DATABASE_URL` such as `postgresql+psycopg://app:app@localhost:5432/process_automation` and run `alembic upgrade head` from `backend/`.
+Für lokales PostgreSQL stellt die Compose-Datei bereits eine Datenbank unter `127.0.0.1:5432` bereit. Starte sie mit `docker compose -f infrastructure/docker/docker-compose.yml up -d postgres`, setze anschließend eine private lokale `DATABASE_URL`, z. B. `postgresql+psycopg://app:app@localhost:5432/process_automation`, und führe `alembic upgrade head` aus `backend/` aus.
 
-The initial Alembic revision is a compatibility baseline: it uses SQLAlchemy metadata with `checkfirst` so existing demo tables are not recreated, while a fresh PostgreSQL database receives the complete current schema. New schema changes should be added as explicit Alembic revisions. Do not run a downgrade against a database containing records you need to keep.
+Die erste Alembic-Revision dient als Kompatibilitäts-Baseline: Sie verwendet SQLAlchemy-Metadaten mit `checkfirst`, damit vorhandene Demo-Tabellen nicht erneut erstellt werden, während eine frische PostgreSQL-Datenbank das vollständige aktuelle Schema erhält. Neue Schemaänderungen sollten als explizite Alembic-Revisionen hinzugefügt werden. Führe kein Downgrade gegen eine Datenbank aus, deren Daten du behalten musst.
 
-## Project structure
+## Projektstruktur
 
 ```text
 backend/app/
-  api/             HTTP routes and API router
-  core/            settings, database, logging, security
-  connectors/      connector interfaces and implementations
-  dependencies/    FastAPI dependencies
-  engine/          analyzer, workflow, execution engine
-  models/           SQLAlchemy persistence models
-  schemas/          Pydantic request/response schemas
-  services/         application orchestration and LLM provider
+  api/             HTTP-Routen und API-Router
+  core/            Einstellungen, Datenbank, Logging, Security
+  connectors/      Connector-Schnittstellen und Implementierungen
+  dependencies/    FastAPI-Dependencies
+  engine/          Analyzer-, Workflow- und Execution-Engine
+  models/          SQLAlchemy-Persistenzmodelle
+  schemas/         Pydantic Request-/Response-Schemas
+  services/        Anwendungsorchestrierung und LLM-Provider
 frontend/src/app/
-  core/             shared API access and API models
-  features/         process, workflow, execution features and stores
-  shared/           reusable UI components
+  core/            Gemeinsamer API-Zugriff und API-Modelle
+  features/        Prozess-, Workflow- und Execution-Features und Stores
+  shared/          Wiederverwendbare UI-Komponenten
 ```
